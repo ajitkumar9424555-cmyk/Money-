@@ -167,7 +167,7 @@ async function play() {
   busy = false; g("spinBtn").disabled = false;
   if (autoLeft > 0) {
     autoLeft--;
-  const mr = Number(g("aR").value) || 999999, lo = Number(g("aLo").value) || 0, hi = Number(g("aHi").value) || 9999999;
+   const mr = Number(g("aR").value) || 999999, lo = Number(g("aLo").value) || 0, hi = Number(g("aHi").value) || 9999999;
 if (autoLeft === 0 || (win / bet) > mr || bal < lo || bal > hi) { autoLeft = 0; g("autoBtn").textContent = "Auto"; }
 else { g("autoBtn").textContent = "Stop (" + autoLeft + ")"; setTimeout(play, 220); }
 }
@@ -187,10 +187,30 @@ g("aGo").onclick = () => { autoLeft = Math.max(1, Number(g("aN").value) || 1); g
 g("optBtn").onclick = () => g("oMod").classList.add("open");
 g("oNo").onclick = () => g("oMod").classList.remove("open");
 drawWheel();
+     const mr = Number(g("aR").value) || 999999, lo = Number(g("aLo").value) || 0, hi = Number(g("aHi").value) || 9999999;
+    if (autoLeft === 0 || (win / bet) > mr || bal < lo || bal > hi) { autoLeft = 0; g("autoBtn").textContent = "Auto"; }
+    else { g("autoBtn").textContent = "Stop (" + autoLeft + ")"; setTimeout(play, 220); }
+  }
+}
+g("spinBtn").onclick = play;
+document.addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); play(); } });
+g("turboBtn").onclick = () => {
+  const now = Date.now();
+  tMode = now - lastTap < 350 ? 2 : (tMode === 0 ? 1 : 0);
+  lastTap = now;
+  g("spd").textContent = tMode === 2 ? "Super Turbo" : tMode === 1 ? "Turbo" : "Normal";
+};
+g("sndBtn").onclick = () => { snd = !snd; g("sndBtn").textContent = snd ? "Sound: ON" : "Sound: OFF"; };
+g("autoBtn").onclick = () => { if (autoLeft > 0) { autoLeft = 0; g("autoBtn").textContent = "Auto"; } else g("aMod").classList.add("open"); };
+g("aNo").onclick = () => g("aMod").classList.remove("open");
+g("aGo").onclick = () => { autoLeft = Math.max(1, Number(g("aN").value) || 1); g("aMod").classList.remove("open"); play(); };
+g("optBtn").onclick = () => g("oMod").classList.add("open");
+g("oNo").onclick = () => g("oMod").classList.remove("open");
+drawWheel();
 </script>
 </body>
-</html> 
- const slices = new Array(2500, 50000, 10000, 1000, 5000, 1500, 25000, 500);
+</html>
+const slices = new Array(2500, 50000, 10000, 1000, 5000, 1500, 25000, 500);
 const cols = new Array("#ffe066", "#d9381e", "#ffe066", "#2ea44f");
 const nums = new Array("10", "00", "5", "1", "0", "");
 const sps = new Array("2x", "5x", "10x", "ALL RESPIN", "SCATTER GREEN", "SCATTER RED");
